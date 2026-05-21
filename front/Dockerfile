@@ -14,11 +14,14 @@ ENV VITE_SOCKET_URL=$VITE_SOCKET_URL
 
 RUN npm run build
 
-FROM caddy:2-alpine
+FROM node:22-alpine
 
-WORKDIR /srv
+WORKDIR /app
 
-COPY Caddyfile /etc/caddy/Caddyfile
-COPY --from=build /app/dist /srv
+ENV NODE_ENV=production
+ENV PORT=8080
 
-CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+COPY server.cjs ./server.cjs
+COPY --from=build /app/dist ./dist
+
+CMD ["node", "server.cjs"]
