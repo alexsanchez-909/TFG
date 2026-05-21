@@ -51,6 +51,7 @@ function splitOrigins(value) {
 const allowedOrigins = new Set([
   ...splitOrigins(process.env.FRONTEND_URL || 'http://localhost:5173'),
   ...splitOrigins(process.env.FRONTEND_URLS),
+  'https://front-end-production-fe8a.up.railway.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ])
