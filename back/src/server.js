@@ -30,9 +30,27 @@ const { getProfile, getProfileById, updateProfile, updateProfileById } = require
 const app = express()
 const server = http.createServer(app)
 const port = Number(process.env.PORT || 4000)
-const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173'
+
+function normalizeOrigin(value) {
+  const origin = String(value || '').trim().replace(/\/+$/, '')
+
+  if (!origin) {
+    return ''
+  }
+
+  return /^https?:\/\//i.test(origin) ? origin : `https://${origin}`
+}
+
+function splitOrigins(value) {
+  return String(value || '')
+    .split(',')
+    .map(normalizeOrigin)
+    .filter(Boolean)
+}
+
 const allowedOrigins = new Set([
-  frontendUrl,
+  ...splitOrigins(process.env.FRONTEND_URL || 'http://localhost:5173'),
+  ...splitOrigins(process.env.FRONTEND_URLS),
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ])
@@ -41,7 +59,7 @@ function corsOrigin(origin, callback) {
   const isLocalVite =
     typeof origin === 'string' && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)
 
-  if (!origin || allowedOrigins.has(origin) || isLocalVite) {
+  if (!origin || allowedOrigins.has(normalizeOrigin(origin)) || isLocalVite) {
     callback(null, true)
     return
   }
