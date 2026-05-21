@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef3f8;
+  --surface-glass: rgba(255, 255, 255, 0.94);
+  --surface-glass-soft: rgba(255, 255, 255, 0.78);
+  --surface-muted: rgba(238, 243, 248, 0.86);
+  --surface-elevated: rgba(255, 255, 255, 0.96);
+  --line: rgba(27, 38, 58, 0.13);
+  --text: #364152;
+  --text-strong: #111827;
+  --muted: #687386;
+  --accent: #ff7a1a;
+  --accent-dark: #c54f12;
+  --accent-soft: #ffb35c;
+  --amber: #d97706;
+  --red: #dc3f2d;
+  --crown: #ff9b3d;
+  --ink: #24150b;
+  --panel-dark: rgba(255, 255, 255, 0.94);
+  --panel-dark-soft: rgba(255, 255, 255, 0.78);
+  --panel-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 250, 252, 0.96));
+  --brand-gradient: linear-gradient(180deg, var(--crown), var(--accent));
+  --app-background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(245, 247, 251, 0.95)),
+    linear-gradient(135deg, rgba(255, 122, 26, 0.08), rgba(25, 123, 189, 0.08) 48%, rgba(20, 160, 130, 0.07)),
+    var(--bg);
+  --shadow: 0 18px 46px rgba(28, 43, 64, 0.12);
+  --map-shell: #eef3f8;
+  --sans: Inter, ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #10151d;
+  --surface: #171d27;
+  --surface-soft: #202938;
+  --surface-glass: rgba(20, 26, 36, 0.94);
+  --surface-glass-soft: rgba(25, 32, 43, 0.84);
+  --surface-muted: rgba(31, 41, 55, 0.88);
+  --surface-elevated: rgba(24, 31, 43, 0.96);
+  --line: rgba(226, 232, 240, 0.14);
+  --text: #d7deea;
+  --text-strong: #f8fafc;
+  --muted: #a4afc0;
+  --accent: #ff8a2c;
+  --accent-dark: #ff6d1a;
+  --accent-soft: #ffc06e;
+  --amber: #fbbf24;
+  --red: #fb6f62;
+  --crown: #ffae46;
+  --ink: #24150b;
+  --panel-dark: rgba(20, 26, 36, 0.94);
+  --panel-dark-soft: rgba(25, 32, 43, 0.86);
+  --panel-gradient: linear-gradient(180deg, rgba(25, 32, 43, 0.98), rgba(15, 21, 30, 0.96));
+  --brand-gradient: linear-gradient(180deg, var(--crown), var(--accent));
+  --app-background:
+    radial-gradient(circle at top left, rgba(255, 138, 44, 0.18), transparent 34%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(17, 24, 39, 0.98) 48%, rgba(28, 37, 49, 0.96)),
+    var(--bg);
+  --shadow: 0 20px 52px rgba(0, 0, 0, 0.34);
+  --map-shell: #202938;
+}
+
+$bg: var(--bg);
+$surface: var(--surface);
+$surface-soft: var(--surface-soft);
+$line: var(--line);
+$text: var(--text);
+$text-strong: var(--text-strong);
+$muted: var(--muted);
+$accent: var(--accent);
+$accent-dark: var(--accent-dark);
+$accent-soft: var(--accent-soft);
+$amber: var(--amber);
+$red: var(--red);
+$crown: var(--crown);
+$ink: var(--ink);
+$panel-dark: var(--panel-dark);
+$panel-dark-soft: var(--panel-dark-soft);
+$panel-gradient: var(--panel-gradient);
+$brand-gradient: var(--brand-gradient);
+$app-background: var(--app-background);
+$shadow: var(--shadow);
+$sans: Inter, ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+$radius-card: 8px;
+$radius-control: 7px;
+$radius-small: 6px;
+$space-page: 18px;
+$space-page-mobile: 12px;
+$topbar-height: 79px;
+$z-map-overlay: 1200;
+$breakpoint-tablet: 1180px;
+$breakpoint-mobile: 760px;
+$breakpoint-small: 480px;

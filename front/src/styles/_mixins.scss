@@ -1,0 +1,74 @@
+@use 'variables' as v;
+
+@mixin tablet {
+  @media (max-width: v.$breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: v.$breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin small-mobile {
+  @media (max-width: v.$breakpoint-small) {
+    @content;
+  }
+}
+
+@mixin panel {
+  border: 1px solid v.$line;
+  border-radius: v.$radius-card;
+  background: v.$panel-gradient;
+  box-shadow: v.$shadow;
+}
+
+@mixin focus-ring {
+  border-color: rgba(255, 122, 26, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.13);
+}
+
+@mixin form-control {
+  width: 100%;
+  border: 1px solid v.$line;
+  border-radius: v.$radius-control;
+  padding: 10px 11px;
+  color: v.$text-strong;
+  background: v.$surface;
+  outline: none;
+
+  &:focus {
+    @include focus-ring;
+  }
+}
+
+@mixin action-button {
+  min-height: 40px;
+  border-radius: v.$radius-control;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+}
+
+@mixin scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 122, 26, 0.55) rgba(220, 228, 238, 0.85);
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(220, 228, 238, 0.85);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 122, 26, 0.5);
+    border-radius: 999px;
+  }
+}
